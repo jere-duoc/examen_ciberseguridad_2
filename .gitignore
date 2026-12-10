@@ -7,3 +7,7 @@ __pycache__/
 .pytest_cache/
 # Carpeta de una extensión de VS Code, no es parte del proyecto
 .github/modernize/
+
+# Respaldo local de los archivos originales (no se sube al repo)
+_original/
+.venv/

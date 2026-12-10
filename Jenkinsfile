@@ -49,9 +49,9 @@ pipeline {
                 catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                     sh '''
                         # Reporte legible + JSON para el informe; falla si hay hallazgos medios/altos
-                        bandit -r . -x ./test_app.py,./_original,./.github -f html -o reports/bandit.html || true
-                        bandit -r . -x ./test_app.py,./_original,./.github -f json -o reports/bandit.json || true
-                        bandit -r . -ll -x ./test_app.py,./_original,./.github
+                        bandit -r . -x ./test_app.py,./_original,./.github,./.venv -f html -o reports/bandit.html || true
+                        bandit -r . -x ./test_app.py,./_original,./.github,./.venv -f json -o reports/bandit.json || true
+                        bandit -r . -ll -x ./test_app.py,./_original,./.github,./.venv
                     '''
                 }
             }
