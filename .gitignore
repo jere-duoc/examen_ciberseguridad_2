@@ -1,0 +1,9 @@
+# Generados al ejecutar la app / pipeline
+example.db
+security_events.log
+reports/
+app.pid
+__pycache__/
+.pytest_cache/
+# Carpeta de una extensión de VS Code, no es parte del proyecto
+.github/modernize/

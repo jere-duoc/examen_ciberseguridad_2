@@ -1,0 +1,48 @@
+# Reglas de detección (respuesta a incidentes). Ver en http://localhost:9090/alerts
+groups:
+  - name: securedev-seguridad
+    rules:
+      - alert: AppCaida
+        expr: up{job="securedev-app"} == 0
+        for: 30s
+        labels: { severity: critical }
+        annotations:
+          summary: "La app SecureDev no responde"
+          description: "Prometheus no puede leer /metrics hace más de 30s."
+
+      - alert: PosibleFuerzaBruta
+        expr: sum(increase(securedev_login_attempts_total{result="failure"}[1m])) > 10
+        labels: { severity: high }
+        annotations:
+          summary: "Muchos logins fallidos"
+          description: "Más de 10 intentos de login fallidos en 1 minuto."
+
+      - alert: AccesoAdminDenegado
+        expr: sum(increase(securedev_admin_access_denied_total[5m])) > 3
+        labels: { severity: medium }
+        annotations:
+          summary: "Intentos de acceso a /admin sin privilegios"
+          description: "Más de 3 accesos denegados a /admin en 5 minutos."
+
+      - alert: ErroresServidor
+        expr: sum(rate(flask_http_request_total{status=~"5.."}[1m])) > 0.1
+        for: 30s
+        labels: { severity: high }
+        annotations:
+          summary: "Errores 5xx en la app"
+          description: "Respuestas 5xx sostenidas: posible fallo o payload malicioso provocando excepciones."
+
+      - alert: PicoErrores4xx
+        expr: sum(rate(flask_http_request_total{status=~"4.."}[1m])) > 2
+        for: 30s
+        labels: { severity: medium }
+        annotations:
+          summary: "Pico de errores 4xx"
+          description: "Muchas peticiones inválidas: típico de escaneos automatizados (ZAP, fuzzing)."
+
+      - alert: BuildJenkinsFallido
+        expr: default_jenkins_builds_last_build_result_ordinal >= 2
+        labels: { severity: medium }
+        annotations:
+          summary: "Pipeline bloqueado por seguridad"
+          description: "El último build de {{ $labels.jenkins_job }} falló (quality gate de seguridad)."
