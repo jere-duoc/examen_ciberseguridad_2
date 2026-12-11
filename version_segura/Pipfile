@@ -1,0 +1,17 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+# V-07: versiones soportadas y sin CVE conocidos (se verifican con pip-audit en cada build).
+# "requests" se eliminó: la app no la usa (menos dependencias = menos superficie de ataque).
+flask = ">=3.1.3"
+werkzeug = ">=3.1.9"
+jinja2 = ">=3.1.6"
+flask-wtf = "*"
+flask-limiter = "*"
+prometheus-flask-exporter = "*"
+
+[dev-packages]
+pytest = "*"
